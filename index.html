@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gương Thần — Web Prototype 0.1</title>
+<style>
+:root{--bg:#080914;--panel:#111426;--line:#33345d;--cyan:#8cecff;--violet:#b79aff;--gold:#f4d58b;--muted:#a8abc5}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% 15%,#20204a 0,#0b0d1d 42%,#05060d 100%);color:#f5f2ff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:24px 18px 40px}.top{text-align:center;margin-bottom:22px}.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);font-size:11px}.top h1{font-family:Georgia,serif;font-size:clamp(38px,7vw,64px);font-weight:500;letter-spacing:.06em;margin:5px 0;color:#f0e9ff;text-shadow:0 0 22px #9a7dff88}.top p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:18px}.panel{background:linear-gradient(145deg,#171a32eF,#0d1021f2);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 18px 60px #0007}
+.mirror{position:relative;min-height:430px;border-radius:48% 48% 44% 44%/30% 30% 38% 38%;overflow:hidden;border:3px solid #8473c9;background:radial-gradient(ellipse at center,#30345a 0,#161a35 42%,#070a16 75%);box-shadow:inset 0 0 35px #9d8bff55,0 0 22px #8e7aff55;display:flex;align-items:center;justify-content:center}
+#video{position:absolute;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.83;display:none} .mirror:after{content:"";position:absolute;inset:12px;border:1px solid #a99aff88;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 30px #a78cff33}
+.placeholder{text-align:center;z-index:1;padding:24px;color:#c9c3ec}.orb{width:112px;height:112px;margin:0 auto 16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7f0ff,#9b8aff 18%,#413a89 48%,#12172e 72%);box-shadow:0 0 24px #a994ff,0 0 70px #8172ff66;animation:pulse 3s infinite}.placeholder strong{display:block;font:25px Georgia,serif;color:#eee8ff}.placeholder small{color:#a9a6c7}@keyframes pulse{50%{transform:scale(1.06);filter:brightness(1.2)}}
+.mirror-caption{position:absolute;bottom:20px;z-index:2;color:#e4dfff;text-shadow:0 1px 8px #000;font:italic 17px Georgia,serif}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.btn{border:1px solid #66609c;background:#29264e;color:#f7f3ff;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:600}.btn:hover{filter:brightness(1.2)}.btn.primary{background:linear-gradient(110deg,#6650a9,#385d91);border-color:#9b8be4}.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{font-size:12px;color:var(--muted);margin-top:9px;min-height:18px}
+h2{font:22px Georgia,serif;color:var(--gold);margin:0 0 12px}.quote{font:italic 20px Georgia,serif;color:#e8dcff;margin:5px 0 16px}.chat{min-height:195px;max-height:340px;overflow:auto;background:#090c1a;border:1px solid #292d50;border-radius:14px;padding:14px}.bubble{padding:11px 13px;border-radius:13px;margin:0 0 10px;white-space:pre-wrap}.spirit{background:#242044;border:1px solid #554a87}.you{background:#152b3b;border:1px solid #31566d;margin-left:24px}.who{font-size:11px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+form{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1;background:#090c1a;border:1px solid #45466d;color:#fff;border-radius:12px;padding:12px;font-size:15px}input:focus{outline:2px solid #8f83df}.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.quick button{font-size:12px;padding:7px 9px;border-radius:20px;background:#171a32;border:1px solid #41436b;color:#d8d4f5;cursor:pointer}
+.note{font-size:12px;color:#999db8;margin-top:15px}.foot{text-align:center;color:#8589a8;font-size:12px;margin-top:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.mirror{min-height:360px}.wrap{padding:18px 12px 30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="eyebrow">Cổ kính • Huyền bí • Đối đáp</div><h1>GƯƠNG THẦN</h1><p>“Ngươi muốn biết điều chi?”</p></header>
+<main class="layout">
+<section class="panel">
+  <div class="mirror" id="mirror">
+    <video id="video" autoplay playsinline muted></video>
+    <div class="placeholder" id="placeholder"><div class="orb"></div><strong>Gương Thần đang say ngủ…</strong><small>Hãy đánh thức ta bằng nút bên dưới.</small></div>
+    <div class="mirror-caption">Ta thấy ngươi… qua màn sương.</div>
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="cameraBtn">✧ Đánh thức gương / Mở camera</button>
+    <button class="btn" id="stopCameraBtn" disabled>Đóng camera</button>
+  </div>
+  <div class="status" id="cameraStatus">Camera chỉ bật khi ngươi chủ động cho phép.</div>
+  <div class="note">Bản thử nghiệm chỉ hiển thị hình ảnh camera. Chưa phân tích khuôn mặt hay suy đoán tính cách, vận mệnh.</div>
+</section>
+<section class="panel">
+  <h2>Lời phán của Gương Thần</h2>
+  <div class="quote">“Hỏi đi, người lữ khách. Ta đang nghe đây…”</div>
+  <div class="chat" id="chat" aria-live="polite">
+    <div class="bubble spirit"><span class="who">Gương Thần</span>Ta là Gương Thần. Ngươi có thể hỏi về công việc, tình duyên, tiền bạc, hoặc đơn giản là xin một lời khuyên. Nhưng nhớ nhé: lời luận giải chỉ để giải trí và suy ngẫm, không phải lời tiên tri.</div>
+  </div>
+  <form id="askForm"><input id="question" autocomplete="off" placeholder="Nhập câu hỏi của ngươi…" maxlength="300"><button class="btn primary" type="submit">Hỏi</button></form>
+  <div class="controls">
+    <button class="btn" id="micBtn">🎙 Hỏi bằng giọng nói</button>
+    <button class="btn" id="speakBtn">🔊 Đọc lời phán</button>
+    <button class="btn" id="clearBtn">Xóa hội thoại</button>
+  </div>
+  <div class="status" id="voiceStatus">Giọng nói tùy thuộc khả năng hỗ trợ của trình duyệt và thiết bị.</div>
+  <div class="quick">
+    <button data-q="Công việc sắp tới của ta thế nào?">Công việc</button>
+    <button data-q="Ta nên làm gì để quản lý tiền bạc tốt hơn?">Tiền bạc</button>
+    <button data-q="Hãy cho ta một lời khuyên hôm nay.">Lời khuyên hôm nay</button>
+    <button data-q="Tình duyên của ta có điều gì cần suy ngẫm?">Tình duyên</button>
+  </div>
+  <div class="note">Bản 0.1 sử dụng bộ trả lời ngoại tuyến theo từ khóa, không kết nối dịch vụ AI bên ngoài.</div>
+</section>
+</main>
+<div class="foot">GƯƠNG THẦN • WEB PROTOTYPE 0.1 • Chạy thử nghiệm trên thiết bị của ngươi</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const video=$('video'), placeholder=$('placeholder'), chat=$('chat');
+let stream=null,lastReply='Ta đang lắng nghe. Hãy hỏi ta một điều cụ thể.';
+function addBubble(who,text,cls){const d=document.createElement('div');d.className='bubble '+cls;const s=document.createElement('span');s.className='who';s.textContent=who;d.append(s,document.createTextNode(text));chat.append(d);chat.scrollTop=chat.scrollHeight;}
+$('cameraBtn').onclick=async()=>{
+ try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Trình duyệt chưa cho phép camera trong ngữ cảnh này. Hãy mở trang qua localhost hoặc HTTPS.');
+ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});video.srcObject=stream;video.style.display='block';placeholder.style.display='none';$('cameraStatus').textContent='Gương đã thức. Camera đang hoạt động trên thiết bị này.';$('stopCameraBtn').disabled=false;$('cameraBtn').disabled=true;
+ }catch(e){$('cameraStatus').textContent='Không mở được camera: '+e.message+' (Hãy kiểm tra quyền camera của trình duyệt).';}
+};
+$('stopCameraBtn').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.style.display='none';placeholder.style.display='block';$('stopCameraBtn').disabled=true;$('cameraBtn').disabled=false;$('cameraStatus').textContent='Camera đã đóng.';};
+function answer(q){const s=q.toLowerCase();let r;
+if(/tiền|tài chính|đầu tư|giàu|chi tiêu/.test(s))r='Về tiền bạc ư? Ta thấy điều quan trọng nhất không phải vận may, mà là kỷ luật. Hãy ghi lại khoản thu chi, giữ quỹ dự phòng và tìm hiểu kỹ trước khi đầu tư. Đừng để một lời rỉ tai biến thành chiếc túi thủng nhé!';
+else if(/công việc|sự nghiệp|nghề|việc làm/.test(s))r='Chuyện công việc không chỉ nằm ở cơ hội, mà còn ở sự chuẩn bị. Hãy chọn một kỹ năng có thể cải thiện trong tháng này, chủ động hỏi phản hồi và đừng ngại thử một cách làm mới. Cánh cửa thường mở khi ngươi chịu bước tới.';
+else if(/tình duyên|tình yêu|người yêu|hôn nhân/.test(s))r='Chuyện tình cảm cần sự chân thành và lắng nghe hơn là đoán ý qua ánh trăng. Hãy nói rõ điều ngươi cần, tôn trọng ranh giới của nhau và nhìn vào hành động lâu dài. Ta không tiên đoán trái tim, nhưng khuyên ngươi đừng bỏ quên nó.';
+else if(/hôm nay|lời khuyên|nên làm gì|khuyên/.test(s))r='Lời khuyên hôm nay: chọn một việc nhỏ mà ngươi cứ trì hoãn, rồi hoàn thành nó trước khi ngày tàn. Đừng cố sửa cả vũ trụ trong một buổi sáng. Một bước chắc còn hơn mười lời hứa!';
+else r='Câu hỏi của ngươi thú vị đấy. Ta chưa có lời giải huyền bí cho mọi chuyện, nhưng ngươi có thể bắt đầu bằng cách xác định điều mình thật sự muốn, xem đâu là dữ kiện, đâu là nỗi lo, rồi chọn một bước nhỏ có thể làm ngay. Kể thêm cho ta một chút, ta sẽ cùng ngươi suy ngẫm.';
+return r;}
+function ask(q){q=q.trim();if(!q)return;addBubble('Ngươi',q,'you');lastReply=answer(q);addBubble('Gương Thần',lastReply,'spirit');}
+$('askForm').onsubmit=e=>{e.preventDefault();ask($('question').value);$('question').value='';};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
+$('clearBtn').onclick=()=>{chat.innerHTML='';lastReply='Ta đang lắng nghe. Hãy hỏi ta một điều cụ thể.';addBubble('Gương Thần','Hội thoại đã được xóa. Nào, ngươi muốn hỏi gì?','spirit');};
+$('speakBtn').onclick=()=>{if(!('speechSynthesis'in window)){$('voiceStatus').textContent='Trình duyệt này không hỗ trợ đọc văn bản.';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastReply);u.lang='vi-VN';u.rate=.88;u.pitch=.72;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang?.toLowerCase().startsWith('vi'));if(v)u.voice=v;speechSynthesis.speak(u);$('voiceStatus').textContent='Đang đọc lời phán bằng giọng tiếng Việt có sẵn trên thiết bị (nếu có).';};
+let recognition=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){recognition=new SR();recognition.lang='vi-VN';recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onresult=e=>{$('question').value=e.results[0][0].transcript;$('voiceStatus').textContent='Đã nhận dạng: '+$('question').value;};recognition.onerror=e=>$('voiceStatus').textContent='Lỗi nhận giọng nói: '+e.error;recognition.onend=()=>{$('micBtn').textContent='🎙 Hỏi bằng giọng nói';};}
+$('micBtn').onclick=()=>{if(!recognition){$('voiceStatus').textContent='Trình duyệt này không hỗ trợ Web Speech Recognition. Hãy thử Chrome hoặc Edge.';return;}try{recognition.start();$('micBtn').textContent='Đang nghe…';$('voiceStatus').textContent='Hãy nói câu hỏi của ngươi.';}catch(e){$('voiceStatus').textContent='Micro đang bận hoặc chưa được cấp quyền.';}};
+window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());});
+</script>
+</body>
+</html>
